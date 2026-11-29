@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.visionmusicpublishing.cueconductor",
+      "sha256_cert_fingerprints": [
+        "DC:E2:53:E4:16:3F:5E:AD:3C:30:A5:48:16:6B:0C:D7:79:CD:B4:EB:19:A8:B5:5D:21:2C:39:DE:17:7E:F8:F0",
+        "25:38:00:C6:E2:2C:12:84:D0:0E:32:33:35:46:9D:D9:24:71:46:DA:1C:C5:31:A1:BE:F5:D5:70:B2:8A:60:76"
+      ]
+    }
+  }
+]

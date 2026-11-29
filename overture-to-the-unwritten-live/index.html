@@ -37,6 +37,8 @@
   .getlink:hover, .getlink:focus-visible { border-color:#55555f;
                                             background:#1d1d22; }
   .getlink img { height:52px; width:auto; }
+  .stores { margin:.9rem 0 0; color:#6f6f6f; font-size:.85rem; }
+  .stores a { color:var(--dim); }
   .again { margin-top:1.9rem; color:#6f6f6f; font-size:.85rem; }
   .again a { color:var(--dim); }
 </style>
@@ -47,10 +49,25 @@
   <p class="composer">chuck e. myers</p>
   <p class="meta">5:01 · 1889 MB</p>
   <p class="get">Get</p>
-  <a class="getlink" href="https://apps.apple.com/app/id6759988532">
-    <img src="/art/wordmark.2be480cd.png" alt="Get CueConductor on the App Store">
+  <a class="getlink" id="store" href="https://apps.apple.com/app/id6759988532">
+    <img src="/art/wordmark.2be480cd.png" alt="Get CueConductor">
   </a>
+  <p class="stores"><a href="https://apps.apple.com/app/id6759988532">App Store</a> &middot;
+     <a href="https://play.google.com/store/apps/details?id=com.visionmusicpublishing.cueconductor">Google Play</a></p>
   <p class="again">Already have CueConductor?
-     <a href="https://get.cueconductor.app/overture-to-the-unwritten-live">Open this title.</a><br>
+     <a id="open" href="https://get.cueconductor.app/overture-to-the-unwritten-live">Open this title.</a><br>
      Just installed it? Tap the link you were sent once more.</p>
 </div>
+<script>
+  // On Android the big button goes to Google Play, and "Open this title"
+  // hands the title to the app, with the PIN from this page's own fragment
+  // if the link carried one. The fragment never leaves the device. Preview
+  // crawlers run no script and need none of this.
+  if (/Android/i.test(navigator.userAgent)) {
+    document.getElementById('store').href = 'https://play.google.com/store/apps/details?id=com.visionmusicpublishing.cueconductor';
+    var pin = (location.hash.match(/[#&]p=([^&]+)/) || [])[1];
+    document.getElementById('open').href = 'intent://cue/overture-to-the-unwritten-live' +
+      (pin ? '?p=' + pin : '') +
+      '#Intent;scheme=cueconductor;package=com.visionmusicpublishing.cueconductor;end';
+  }
+</script>
